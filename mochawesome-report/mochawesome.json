@@ -1,0 +1,119 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-17T22:41:51.514Z",
+    "end": "2026-12-17T22:41:52.310Z",
+    "duration": 796,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "961bf3bf-d54d-4bf4-b752-c8fa48ab643f",
+      "title": "",
+      "fullFile": "C:\\Users\\izzat\\OneDrive\\Documents\\sesi7\\tests\\logintest.js",
+      "file": "\\tests\\logintest.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "c6e35cab-b05a-4255-8507-f90a0a26bb55",
+          "title": "Test Login",
+          "fullFile": "C:\\Users\\izzat\\OneDrive\\Documents\\sesi7\\tests\\logintest.js",
+          "file": "\\tests\\logintest.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Valid Login",
+              "fullTitle": "Test Login Valid Login",
+              "timedOut": false,
+              "duration": 382,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(\n  \"https://belajar-bareng.onrender.com/api/login\",\n  {\n    headers: {\n      \"Content-Type\": \"application/json\",\n    },\n    method: \"POST\",\n    body: JSON.stringify({\n      username: \"belajarbareng\",\n      password: \"belajarbareng\",\n    }),\n  }\n);\n//  assert.strictEqual(response.status, 200);\nexpect(response.status).to.equal(200);\n// Mencetak Response Body\nconst data = await response.json();\n// console.log(data);\nexpect(data.message).to.eql(\"Login successful\");\n// Simpan Token\ntoken = data.token;\n//console.log(token);",
+              "err": {},
+              "uuid": "29a44653-ef52-48d4-8708-98f2e1975e0e",
+              "parentUUID": "c6e35cab-b05a-4255-8507-f90a0a26bb55",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Get User",
+              "fullTitle": "Test Login Get User",
+              "timedOut": false,
+              "duration": 409,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(\n  \"https://belajar-bareng.onrender.com/api/users\",\n  {\n    headers: {\n      \"Content-Type\": \"application/json\",\n      authorization: `Bearer ${token}`,\n    },\n  }\n);\n//  assert.strictEqual(response.status, 200);\nexpect(response.status).to.equal(200);\n// Mencetak Response Body\nconst data = await response.json();\n//s console.log(data);",
+              "err": {},
+              "uuid": "5baef2b4-d1bc-4d9b-8df2-99f2618436cd",
+              "parentUUID": "c6e35cab-b05a-4255-8507-f90a0a26bb55",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "29a44653-ef52-48d4-8708-98f2e1975e0e",
+            "5baef2b4-d1bc-4d9b-8df2-99f2618436cd"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 791,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.8.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
